@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guten Morgen, mein Engel ❤️</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ffb86b;--muted:#9aa7b2}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{display:grid;place-items:center;background:linear-gradient(180deg,#081428 0%,#011627 60%);color:#e6f0f6}
+    .card{width:min(820px,94vw);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.03));border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px)}
+    header{display:flex;gap:16px;align-items:center}
+    .sun{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3cc,#ffb86b 30%,#ff7b6b 70%);box-shadow:0 6px 30px rgba(255,120,80,0.18);transform:translateY(-4px)}
+    h1{font-size:1.4rem;margin:0}
+    p.lead{color:var(--muted);margin:12px 0 20px}
+    .photo{width:100%;height:260px;border-radius:12px;object-fit:cover;background:linear-gradient(90deg,#102a43,#0b2540);display:grid;place-items:center;color:rgba(255,255,255,0.12);font-weight:600}
+    .btn{display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#ffb86b,#ff7b6b);color:#08202a;font-weight:700;border:none;cursor:pointer;font-size:1rem}
+    .muted{color:var(--muted);font-size:0.9rem}
+    .reveal{margin-top:16px;padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(0,0,0,0.02));display:none}
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+    small{color:var(--muted)}
+    @media (max-width:520px){.photo{height:180px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="sun" aria-hidden></div>
+      <div>
+        <h1>Guten Morgen, mein Engel ❤️</h1>
+        <p class="lead">Wenn du das siehst hoffe ich, dass dein Tag mit dem Wunderschönem Lächeln startet was ich so gerne sehe 😋. Drück den Knopf 👇</p>
+      </div>
+    </header>
+
+    <div class="photo" id="photo"><code>photo.jpg</code></div>
+
+    <div style="margin-top:18px">
+      <button class="btn" id="openBtn">Öffnen & Überraschung</button>
+      <span style="margin-left:12px" class="muted"></span>
+
+      <div class="reveal" id="reveal">
+        <h2>Fürrr meinnn Engell 💌</h2>
+        <p>Ich wünsche dir einen wundervollen Morgen. Ich liebe dich, mehr als Worte sagen können. Heute ist wieder ein Tag näher an unserem nächsten Treffen. 🌅</p>
+        <p><a id="songLink" href="https://open.spotify.com/track/3Wk5zyjSh44y3Xiwz9wW6Y" target="_blank" class="muted">▶ Iris - Goo Goo Dolls anhören</a></p>
+        <p>Mit einem Lächeln für dich, Sarah. Dein Elvin 😋❤️</p>
+      </div>
+    </div>
+
+    <footer>
+      <small>Mit Liebe gemacht 😋</small>
+      <small class="muted">Tipp: Datei als <code>index.html</code> speichern & teilen</small>
+    </footer>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('openBtn')
+    const reveal = document.getElementById('reveal')
+    const photo = document.getElementById('photo')
+
+    openBtn.addEventListener('click', () => {
+      reveal.style.display = 'block'
+      openBtn.disabled = true
+      openBtn.textContent = 'Viel Spaß heute in der Schule und pass auf dich auf. ❤️'
+      confetti()
+    })
+
+    function confetti(){
+      const colors=['#ffb86b','#ffd166','#ff7b6b','#ffd3b6']
+      for(let i=0;i<60;i++){
+        const el=document.createElement('div')
+        el.style.position='fixed'
+        el.style.left=(20+Math.random()*60)+'%'
+        el.style.top='-10px'
+        el.style.width='10px'
+        el.style.height='10px'
+        el.style.background=colors[Math.floor(Math.random()*colors.length)]
+        el.style.borderRadius='3px'
+        el.style.opacity='0.9'
+        el.style.transform='translateY(0)'
+        el.style.transition='transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 1.6s'
+        document.body.appendChild(el)
+        setTimeout(()=>{el.style.transform='translateY(110vh) rotate('+Math.random()*360+'deg)';el.style.opacity='0'},20)
+        setTimeout(()=>el.remove(),1800)
+      }
+    }
+  </script>
+</body>
+</html>
